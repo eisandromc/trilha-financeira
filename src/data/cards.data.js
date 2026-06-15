@@ -1,0 +1,33 @@
+export const FORTUNE_CARDS = [
+  // Positivas
+  { type: 'good', icon: '💰', title: 'Aniversário!',          text: 'Você ganhou um presente em dinheiro dos seus pais.',        value: 150  },
+  { type: 'good', icon: '🎰', title: 'Raspadinha Premiada',    text: 'Comprou uma raspadinha por R$5 e ganhou!',                  value: 100  },
+  { type: 'good', icon: '🏆', title: 'Concurso Escolar',       text: 'Ganhou o primeiro lugar no concurso de redação.',           value: 200  },
+  { type: 'good', icon: '💼', title: 'Bico Extra',             text: 'Você fez um trabalho extra no fim de semana.',              value: 250  },
+  { type: 'good', icon: '🔄', title: 'Devolução',              text: 'A loja te devolveu dinheiro de uma compra com defeito.',    value: 80   },
+  { type: 'good', icon: '🎁', title: 'Herança da Vovó',        text: 'Recebeu uma quantia da sua avó.',                          value: 400  },
+  { type: 'good', icon: '📈', title: 'Bônus do Trabalho',      text: 'Seu chefe te deu um bônus por bom desempenho!',            value: 350  },
+  { type: 'good', icon: '🪙', title: 'Cofrinho Cheio',         text: 'Quebrou o cofrinho e contou o dinheiro juntado.',          value: 120  },
+  { type: 'good', icon: '🛍️', title: 'Vendeu no Brechó',      text: 'Vendeu roupas e brinquedos antigos.',                      value: 90   },
+  { type: 'good', icon: '🎟️', title: 'Sorteio da Escola',     text: 'Você ganhou no sorteio da festa junina!',                  value: 180  },
+  { type: 'good', icon: '🐷', title: 'Reembolso do Plano',     text: 'O plano de saúde te reembolsou uma consulta.',             value: 70   },
+  { type: 'good', icon: '💵', title: 'Mesada Extra',           text: 'Mesada turbinada esse mês por bom comportamento.',         value: 60   },
+  { type: 'good', icon: '🧾', title: 'Restituição',            text: 'Você recebeu restituição de imposto.',                     value: 220  },
+  { type: 'good', icon: '💻', title: 'Freelance',              text: 'Você entregou um serviço extra.',                          value: 300  },
+
+  // Negativas
+  { type: 'bad',  icon: '🚨', title: 'Multa de Trânsito',      text: 'Foi pego no radar acima da velocidade.',                   value: -120 },
+  { type: 'bad',  icon: '🦷', title: 'Dentista de Emergência', text: 'Caiu uma obturação e precisa de tratamento.',              value: -200 },
+  { type: 'bad',  icon: '📱', title: 'Quebrou o Celular',      text: 'O celular caiu e quebrou a tela.',                         value: -350 },
+  { type: 'bad',  icon: '🐱', title: 'Veterinário',            text: 'Seu pet ficou doente e precisou de consulta.',             value: -180 },
+  { type: 'bad',  icon: '💸', title: 'Perdeu a Carteira',      text: 'Perdeu a carteira com dinheiro dentro.',                   value: -90  },
+  { type: 'bad',  icon: '🚗', title: 'Conserto do Carro',      text: 'O carro pifou e precisa de reparo no motor.',              value: -400 },
+  { type: 'bad',  icon: '💧', title: 'Cano Estourou',          text: 'Cano da pia estourou e alagou a cozinha.',                 value: -150 },
+  { type: 'bad',  icon: '📚', title: 'Material Escolar',       text: 'Esqueceu de comprar material e perdeu o desconto.',        value: -70  },
+  { type: 'bad',  icon: '🍽️', title: 'Janta Cara',            text: 'Saiu pra jantar e a conta veio mais cara que o esperado.', value: -110 },
+  { type: 'bad',  icon: '🎫', title: 'Estacionamento Errado',  text: 'Estacionou em local proibido e foi guinchado.',            value: -250 },
+  { type: 'bad',  icon: '🏥', title: 'Pequena Cirurgia',       text: 'Precisou fazer uma pequena cirurgia particular.',          value: -300 },
+  { type: 'bad',  icon: '🐀', title: 'Praga em Casa',          text: 'Apareceram baratas e ratos, chamou o dedetizador.',        value: -160 },
+  { type: 'bad',  icon: '🧯', title: 'Emergência Doméstica',   text: 'Conserto inesperado em casa.',                             value: -260 },
+  { type: 'bad',  icon: '📉', title: 'Compra Impulsiva',       text: 'Você comprou sem pesquisar preço.',                        value: -180 },
+];

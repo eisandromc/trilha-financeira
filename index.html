@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FINANÇAS EM JOGO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+  <!-- Design tokens primeiro -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- CDN: Chart.js 4 + Anime.js 3 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+</head>
+<body data-phase="setup" data-view="game">
+
+  <!-- Abas flutuantes (ocultas até o jogo iniciar) -->
+  <nav id="tabs" class="tabs" style="display:none">
+    <button class="tab active" onclick="switchView('game')">🎮 Jogo</button>
+    <button class="tab" onclick="switchView('professor')">👨‍🏫 Professor</button>
+    <button class="tab" onclick="switchView('review')">📊 Revisão</button>
+  </nav>
+
+  <!-- Tela de configuração -->
+  <div id="view-setup" class="view active"></div>
+
+  <!-- Tela principal do jogo -->
+  <div id="view-game" class="view">
+    <div class="game-layout">
+
+      <!-- Coluna esquerda: até 2 jogadores -->
+      <aside class="side-panel side-panel--left">
+        <div id="players-left" class="players-panel"></div>
+      </aside>
+
+      <!-- Centro: tabuleiro com hub de comando -->
+      <main class="board-area">
+        <div id="board" class="board">
+
+          <!-- Hub central persistente (miolo do tabuleiro) -->
+          <div class="board-hub" style="grid-column:2 / -2; grid-row:2 / -2">
+            <div class="hub-fx" aria-hidden="true">
+              <span class="hub-spark">✨</span>
+              <span class="hub-spark">🪙</span>
+              <span class="hub-spark">💰</span>
+              <span class="hub-spark">✨</span>
+              <span class="hub-spark">⭐</span>
+              <span class="hub-spark">🪙</span>
+            </div>
+
+            <div class="board-hub__logo">FINANÇAS<small>★ EM JOGO ★</small></div>
+
+            <!-- Calendário compacto -->
+            <div id="calendar-bar" class="calendar calendar--hub">
+              <div class="calendar__grid">
+                <div class="cal-item">
+                  <span class="cal-item__lbl">Mês</span>
+                  <span class="cal-item__val" id="cal-month">—</span>
+                </div>
+                <div class="cal-item">
+                  <span class="cal-item__lbl">Rodada</span>
+                  <span class="cal-item__val" id="cal-round">1</span>
+                </div>
+                <div class="cal-item">
+                  <span class="cal-item__lbl">Semana</span>
+                  <span class="cal-item__val" id="week-num">1/4</span>
+                </div>
+              </div>
+              <div class="week-dots">
+                <span class="week-dot"></span>
+                <span class="week-dot"></span>
+                <span class="week-dot"></span>
+                <span class="week-dot"></span>
+              </div>
+            </div>
+
+            <!-- Baralho + dados -->
+            <div class="hub-play">
+              <div class="board-hub__deck">
+                <span class="deck-icon">🎴</span>
+                SORTE / AZAR
+              </div>
+              <div class="board-hub__dice">
+                <div class="die" id="die1">?</div>
+                <div class="die" id="die2" style="display:none">?</div>
+              </div>
+            </div>
+
+            <button class="roll-btn board-roll-btn" onclick="rollDice()">🎲 Rolar Dado</button>
+
+            <!-- Transporte -->
+            <div class="hub-group">
+              <span class="hub-group__label">🚙 Transporte</span>
+              <div class="vehicle-selector">
+                <button class="v-btn selected" data-vehicle="pe"     onclick="setVehicle('pe', this)"     title="A pé — grátis, 1 dado">🚶</button>
+                <button class="v-btn"          data-vehicle="onibus" onclick="setVehicle('onibus', this)" title="Ônibus — R$5, anda 4">🚌</button>
+                <button class="v-btn"          data-vehicle="moto"   onclick="setVehicle('moto', this)"   title="Moto — R$15/sem, maior de 2 dados">🏍️</button>
+                <button class="v-btn"          data-vehicle="carro"  onclick="setVehicle('carro', this)"  title="Carro — R$40/sem, soma 2 dados">🚗</button>
+                <button class="v-btn"          data-vehicle="aviao"  onclick="setVehicle('aviao', this)"  title="Avião — R$2.000, teleporte">✈️</button>
+              </div>
+            </div>
+
+            <!-- Banco -->
+            <div class="hub-group">
+              <span class="hub-group__label">🏦 Banco</span>
+              <div class="action-btns">
+                <button class="action-btn loan"   onclick="openLoanModal()">🏦 Empréstimo</button>
+                <button class="action-btn pay"    onclick="openPayLoanModal()">💵 Pagar Emp.</button>
+                <button class="action-btn pay"    onclick="openPayCardModal()">💳 Pagar Fatura</button>
+                <button class="action-btn invest" onclick="openInvestModal()">📈 Investir</button>
+                <button class="action-btn info"   onclick="showHelpModal()">❓ Ajuda</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- Coluna direita: até 2 jogadores -->
+      <aside class="side-panel side-panel--right">
+        <div id="players-right" class="players-panel"></div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Painel do Professor (inclui o histórico de eventos) -->
+  <div id="view-dash" class="view">
+    <h2 class="screen-title">👨‍🏫 Painel do Professor</h2>
+    <div class="dash-layout">
+      <div id="dash-content"></div>
+      <div class="log-panel">
+        <div class="log-panel__title">📜 Histórico de eventos</div>
+        <div id="log" class="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Revisão final -->
+  <div id="view-review" class="view">
+    <h2 class="screen-title">📊 Revisão Final da Partida</h2>
+    <div id="review-content"></div>
+  </div>
+
+  <!-- Modal unificado -->
+  <div id="modal-bg" class="modal-bg"></div>
+
+  <!-- Entry point ES Module -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

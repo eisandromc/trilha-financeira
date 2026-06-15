@@ -1,0 +1,99 @@
+/* ============================================================
+   TOKENS — CSS custom properties only, no rules
+   ============================================================ */
+:root {
+  /* Brand / semantic colors */
+  --color-primary:       #1a4fbe;
+  --color-primary-dark:  #0a2d7a;
+  --color-primary-light: #2d6fdc;
+  --color-accent:        #ffc940;
+  --color-accent-dark:   #e8a90c;
+  --color-danger:        #d62828;
+  --color-danger-dark:   #9d0208;
+  --color-success:       #2a9d4a;
+  --color-success-dark:  #1a6b30;
+  --color-warn:          #f77f00;
+  --color-info:          #00b4d8;
+  --color-purple:        #7b2cbf;
+  --color-pink:          #e84a8a;
+
+  /* Cell type colors */
+  --cell-need:      #c92a3c;
+  --cell-want:      #f77f00;
+  --cell-fun:       #fcbf49;
+  --cell-service:   #588157;
+  --cell-transport: #4a4e69;
+  --cell-event:     #7209b7;
+  --cell-chance:    #ee4266;
+  --cell-bill:      #2196f3;
+  --cell-corner:    #1a4fbe;
+
+  /* Surface colors */
+  --surface-cream: #fefae0;
+  --surface-white: #fff8e1;
+  --text-dark:     #1d1d1d;
+  --shadow-color:  rgba(0, 0, 0, .35);
+
+  /* Grays */
+  --gray-50:  #f9f9f9;
+  --gray-100: #f0f0f0;
+  --gray-200: #ddd;
+  --gray-300: #ccc;
+  --gray-400: #aaa;
+  --gray-500: #666;
+  --gray-600: #555;
+  --gray-700: #444;
+  --gray-900: #1d1d1d;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Typography */
+  --font-body:    'Nunito', system-ui, sans-serif;
+  --font-display: 'Luckiest Guy', 'Nunito', 'Impact', sans-serif;
+  --font-mono:    'Nunito', 'Courier New', monospace;
+  --text-xs:   9px;
+  --text-sm:  11px;
+  --text-base: 13px;
+  --text-md:  14px;
+  --text-lg:  18px;
+  --text-xl:  22px;
+  --text-2xl: 28px;
+
+  /* Board-game theme surfaces */
+  --felt-dark:    #0a3d2e;
+  --felt:         #115740;
+  --felt-light:   #1a6b4f;
+  --wood-dark:    #6b3f1d;
+  --wood:         #8a5a2b;
+  --wood-light:   #b9824a;
+  --gold:         #ffce54;
+  --gold-bright:  #ffe08a;
+  --gold-deep:    #c8941a;
+  --board-cream:  #fdf6e3;
+  --board-tile:   #fffdf5;
+
+  /* Board geometry — overridden dynamically via ResizeObserver JS */
+  --board-size: 10;
+  --cell-w:     54px;
+  --cell-h:     41px;
+  --board-gap:   2px;
+  --panel-w:   290px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px  rgba(0, 0, 0, .15);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 12px 30px rgba(0, 0, 0, .35);
+
+  /* Border radii */
+  --radius-sm:   6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-full: 999px;
+}
